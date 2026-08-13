@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Add Review | Machine Review System{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <div class="form-heading">
+        <p class="eyebrow">New inspection</p>
+        <h2>Add Machine Review</h2>
+        <p>Enter the latest machine condition and maintenance observations.</p>
+    </div>
+
+    <form method="POST" class="review-form">
+        <div class="grid-2">
+            <label>Machine Name
+                <input name="machine_name" placeholder="e.g. Centrifugal Pump" required>
+            </label>
+            <label>Machine ID
+                <input name="machine_id" placeholder="e.g. P-101" required>
+            </label>
+            <label>Department
+                <input name="department" placeholder="e.g. Production" required>
+            </label>
+            <label>Review Date
+                <input type="date" name="review_date" required>
+            </label>
+            <label>Reviewer
+                <input name="reviewer" placeholder="Reviewer name" required>
+            </label>
+            <label>Status
+                <select name="status" required>
+                    <option value="Operational">Operational</option>
+                    <option value="Needs Attention">Needs Attention</option>
+                    <option value="Critical">Critical</option>
+                </select>
+            </label>
+        </div>
+
+        <label>Condition Score (0–100)
+            <input type="number" name="condition_score" min="0" max="100" value="80" required>
+        </label>
+
+        <label>Remarks
+            <textarea name="remarks" rows="5" placeholder="Add inspection findings, maintenance notes, or recommended actions..."></textarea>
+        </label>
+
+        <div class="form-actions">
+            <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save Review</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

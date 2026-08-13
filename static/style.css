@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.topbar {
+    min-height: 82px;
+    padding: 16px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: #172033; color: white; font-size: 22px;
+}
+.brand h1 { margin: 0; font-size: 19px; }
+.brand span { color: #718096; font-size: 12px; }
+
+.container { width: 88%; max-width: 1250px; margin: 32px auto 60px; }
+.hero {
+    background: #172033; color: white; padding: 34px;
+    border-radius: 20px; margin-bottom: 22px;
+}
+.hero h2 { margin: 5px 0 8px; font-size: 32px; }
+.hero p { color: #d5dbe7; margin: 0; }
+.eyebrow {
+    text-transform: uppercase; letter-spacing: 1.5px;
+    font-size: 11px !important; font-weight: 700;
+    color: #718096; margin-bottom: 5px !important;
+}
+.hero .eyebrow { color: #aeb8ca; }
+
+.stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-bottom: 22px;
+}
+.stat-card, .panel, .form-card {
+    background: white; border: 1px solid #e5e9f0;
+    border-radius: 16px;
+}
+.stat-card { padding: 20px; }
+.stat-card span { color: #718096; font-size: 13px; }
+.stat-card strong { display: block; font-size: 28px; margin-top: 7px; }
+
+.panel { overflow: hidden; }
+.panel-heading { padding: 20px 22px; border-bottom: 1px solid #e5e9f0; }
+.panel-heading h3 { margin: 0 0 4px; }
+.panel-heading p { margin: 0; color: #718096; font-size: 13px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 950px; }
+th, td { text-align: left; padding: 15px 16px; border-bottom: 1px solid #edf0f4; font-size: 13px; }
+th { background: #fafbfc; color: #718096; font-size: 11px; text-transform: uppercase; }
+td small { display: block; color: #8a94a6; margin-top: 4px; max-width: 220px; }
+
+.badge {
+    padding: 6px 9px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    background: #eaf7ef; color: #287a49;
+}
+.badge.needs-attention { background: #fff4dc; color: #946300; }
+.badge.critical { background: #fdeaea; color: #a53030; }
+
+.score { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+.score-bar { width: 70px; height: 6px; background: #e8edf3; border-radius: 20px; overflow: hidden; }
+.score-bar span { display: block; height: 100%; background: #172033; border-radius: inherit; }
+
+.btn {
+    display: inline-block; border: 0; border-radius: 9px;
+    padding: 10px 15px; text-decoration: none; cursor: pointer;
+    font-weight: 700; font-size: 13px;
+}
+.btn-primary { background: #172033; color: white; }
+.btn-secondary { background: #edf1f6; color: #172033; }
+.btn-delete { border: 0; background: transparent; color: #b33b3b; cursor: pointer; font-size: 12px; }
+
+.alert {
+    padding: 12px 16px; margin-bottom: 16px; border-radius: 10px;
+    background: #eaf7ef; color: #287a49; font-size: 13px;
+}
+.empty { padding: 45px; text-align: center; color: #718096; }
+
+.form-card { max-width: 850px; margin: auto; padding: 30px; }
+.form-heading { margin-bottom: 25px; }
+.form-heading h2 { margin: 4px 0; }
+.form-heading p:last-child { color: #718096; }
+.review-form label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+input, select, textarea {
+    width: 100%; margin-top: 7px; padding: 12px;
+    border: 1px solid #dce2ea; border-radius: 9px;
+    font: inherit; outline: none; background: white;
+}
+textarea { resize: vertical; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+footer { text-align: center; color: #8a94a6; font-size: 12px; padding: 20px; }
+
+@media (max-width: 800px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .topbar { gap: 15px; }
+    .brand span { display: none; }
+}

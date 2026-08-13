@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Machine Review System{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Maintenance overview</p>
+        <h2>Machine Health Dashboard</h2>
+        <p>Track machine condition, review status, and maintenance observations in one place.</p>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <span>Total Reviews</span>
+        <strong>{{ stats.total }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Operational</span>
+        <strong>{{ stats.operational }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Needs Attention</span>
+        <strong>{{ stats.attention }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Critical</span>
+        <strong>{{ stats.critical }}</strong>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h3>Recent Machine Reviews</h3>
+            <p>Latest inspection and maintenance records</p>
+        </div>
+    </div>
+
+    {% if reviews %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Machine</th>
+                    <th>ID</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Condition</th>
+                    <th>Reviewer</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for review in reviews %}
+                <tr>
+                    <td><strong>{{ review.machine_name }}</strong><small>{{ review.remarks or "No remarks" }}</small></td>
+                    <td>{{ review.machine_id }}</td>
+                    <td>{{ review.department }}</td>
+                    <td><span class="badge {{ review.status|lower|replace(' ', '-') }}">{{ review.status }}</span></td>
+                    <td>
+                        <div class="score">
+                            <div class="score-bar"><span style="width: {{ review.condition_score }}%"></span></div>
+                            <b>{{ review.condition_score }}%</b>
+                        </div>
+                    </td>
+                    <td>{{ review.reviewer }}</td>
+                    <td>{{ review.review_date }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}" onsubmit="return confirm('Delete this review?');">
+                            <button class="btn-delete" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty">No reviews available. Add the first machine review.</div>
+    {% endif %}
+</section>
+{% endblock %}
